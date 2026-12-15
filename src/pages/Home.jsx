@@ -1,6 +1,6 @@
 // src/pages/Home.jsx
 import { Link } from 'react-router-dom';
-import { BUSINESS } from '../seo.js';
+import { BUSINESS, whatsappLink } from '../seo.js';
 import { services } from '../data/services.js';
 
 function Home() {
@@ -14,11 +14,13 @@ function Home() {
           Santa Patricia, La Molina.
         </p>
         <div className="cta-buttons">
-          <Link to="/reservar" className="btn-primary">Reservar una cita</Link>
-          <a href={BUSINESS.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-            WhatsApp
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+            Escríbenos por WhatsApp
           </a>
         </div>
+        <p className="cta-alt">
+          ¿Prefieres que te llamemos? <Link to="/reservar">Déjanos tu número</Link>
+        </p>
       </section>
 
       {/* BIENVENIDA */}
@@ -71,8 +73,8 @@ function Home() {
             <p>📍 <strong>Dirección:</strong> {BUSINESS.street}, {BUSINESS.neighborhood}, {BUSINESS.district}.</p>
             <p>⏰ <strong>Atención:</strong> {BUSINESS.hoursDisplay}</p>
             <p>📞 <strong>Teléfono / WhatsApp:</strong> <a href={`tel:${BUSINESS.phoneE164}`}>{BUSINESS.phoneDisplay}</a></p>
-            <a href={BUSINESS.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              Reservar cita por WhatsApp
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+              Escríbenos por WhatsApp
             </a>
           </div>
           <div className="map">

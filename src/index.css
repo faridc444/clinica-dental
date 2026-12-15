@@ -43,10 +43,10 @@ a { color: #0369a1; }
 .site-nav a { color: #1e293b; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
 .site-nav a:hover { color: #0ea5e9; }
 .site-nav .nav-cta {
-  padding: 10px 20px; background-color: #0ea5e9; color: white; border-radius: 8px;
+  padding: 10px 20px; background-color: #25D366; color: white; border-radius: 8px;
   font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
 }
-.site-nav .nav-cta:hover { color: white; background-color: #0284c7; }
+.site-nav .nav-cta:hover { color: white; background-color: #1da851; }
 
 /* Botones */
 .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 25px; }
@@ -57,6 +57,10 @@ a { color: #0369a1; }
 .btn-primary { background-color: #0ea5e9; }
 .btn-primary:hover { background-color: #0284c7; }
 .btn-whatsapp { background-color: #25D366; }
+.btn-whatsapp:hover { background-color: #1da851; }
+.cta-alt { margin-top: 14px; text-align: center; font-size: 1rem; }
+.cta-alt a { color: #0369a1; font-weight: 600; }
+.cta-alt-left { text-align: left; }
 
 .whatsapp-float {
   position: fixed; bottom: 20px; right: 20px; background-color: #25D366;

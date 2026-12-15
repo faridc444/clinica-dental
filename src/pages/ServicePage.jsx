@@ -1,8 +1,8 @@
 // src/pages/ServicePage.jsx
 // Página individual de un tratamiento (una URL propia para cada servicio).
 import { Link } from 'react-router-dom';
-import { Calendar } from 'lucide-react';
-import { BUSINESS, fullAddress } from '../seo.js';
+import { MessageCircle } from 'lucide-react';
+import { BUSINESS, fullAddress, whatsappLink } from '../seo.js';
 import { services } from '../data/services.js';
 
 function ServicePage({ service }) {
@@ -17,9 +17,12 @@ function ServicePage({ service }) {
           </p>
           <h1>{service.h1}</h1>
           <p className="service-intro">{service.intro}</p>
-          <Link to="/reservar" className="btn-primary">
-            <Calendar size={18} /> Reservar evaluación
-          </Link>
+          <a href={whatsappLink(service.name)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+            <MessageCircle size={18} /> Consúltanos por WhatsApp
+          </a>
+          <p className="cta-alt cta-alt-left">
+            ¿Prefieres que te llamemos? <Link to="/reservar">Déjanos tu número</Link>
+          </p>
         </div>
         <img src={service.img} alt={`${service.name} en Dental Córdova, La Molina`} width="480" height="360" />
       </header>
@@ -48,11 +51,13 @@ function ServicePage({ service }) {
             Te esperamos en <strong>{fullAddress}</strong>. {BUSINESS.hoursDisplay}.
           </p>
           <div className="cta-buttons">
-            <Link to="/reservar" className="btn-primary">Solicitar una consulta</Link>
-            <a href={BUSINESS.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              Escríbenos por WhatsApp
+            <a href={whatsappLink(service.name)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+              <MessageCircle size={18} /> Escríbenos por WhatsApp
             </a>
           </div>
+          <p className="cta-alt">
+            ¿Prefieres que te llamemos? <Link to="/reservar">Déjanos tu número</Link>
+          </p>
         </section>
 
         <nav aria-label="Otros tratamientos" className="other-services">

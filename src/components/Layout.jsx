@@ -1,8 +1,8 @@
 // src/components/Layout.jsx
 import { useEffect } from 'react';
-import { MessageCircle, Clock, Phone, MapPin, Calendar } from 'lucide-react';
+import { MessageCircle, Clock, Phone, MapPin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { BUSINESS, SITE_URL, getRouteMeta } from '../seo.js';
+import { BUSINESS, SITE_URL, getRouteMeta, whatsappLink } from '../seo.js';
 import { services } from '../data/services.js';
 
 // Al navegar dentro de la app, actualiza título, descripción y canonical
@@ -44,9 +44,9 @@ function Layout({ children }) {
           <Link to="/">Inicio</Link>
           <Link to="/#tratamientos">Tratamientos</Link>
           <Link to="/#contacto">Contacto</Link>
-          <Link to="/reservar" className="nav-cta">
-            <Calendar size={16} /> Solicitar una consulta
-          </Link>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="nav-cta">
+            <MessageCircle size={16} /> Escríbenos por WhatsApp
+          </a>
         </nav>
       </header>
 
@@ -54,7 +54,7 @@ function Layout({ children }) {
 
       {/* BOTÓN FLOTANTE DE WHATSAPP */}
       <a
-        href={BUSINESS.whatsapp}
+        href={whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"

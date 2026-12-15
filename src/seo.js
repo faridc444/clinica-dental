@@ -19,6 +19,14 @@ export const BUSINESS = {
   hoursDisplay: 'Lunes a sábado de 9:00 a. m. a 9:00 p. m.',
 };
 
+// Enlace de WhatsApp con un mensaje ya escrito: la persona solo pulsa "Enviar".
+export function whatsappLink(service) {
+  const text = service
+    ? `Hola, vi su página web y quisiera información sobre ${service.toLowerCase()}.`
+    : 'Hola, vi su página web y quisiera información para una consulta.';
+  return `https://wa.me/${BUSINESS.phoneE164.replace('+', '')}?text=${encodeURIComponent(text)}`;
+}
+
 export const fullAddress = `${BUSINESS.street}, ${BUSINESS.neighborhood}, ${BUSINESS.district}, ${BUSINESS.city}`;
 
 // Una entrada por URL. El prerender genera un HTML por cada una
@@ -37,9 +45,9 @@ export const routes = [
   })),
   {
     path: '/reservar',
-    title: 'Reservar cita | Dental Córdova, dentista en La Molina',
+    title: 'Te llamamos | Dental Córdova, dentista en La Molina',
     description:
-      'Solicita tu consulta en Dental Córdova, Calle Piura 104, Santa Patricia, La Molina. Atendemos de lunes a sábado de 9:00 a. m. a 9:00 p. m.',
+      'Déjanos tu nombre y teléfono y te llamamos para resolver tus dudas y coordinar tu cita en Dental Córdova, Santa Patricia, La Molina.',
   },
 ];
 
